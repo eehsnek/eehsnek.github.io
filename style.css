@@ -477,3 +477,20 @@ footer {
         gap: 18px;
     }
 }
+
+.hero {
+    text-align: center;
+}
+
+.hero .button {
+    display: inline-block;
+    padding: 10px 16px;
+    background: var(--accent);
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.hero .button:hover {
+    background: var(--accent-hover);
+}
