@@ -276,29 +276,131 @@ li a:hover {
    ========================= */
 
 .principles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 16px;
 }
 
 .principles li {
-    padding: 22px 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 16px;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.principles li:hover,
+.principles li:focus-within {
+    background: var(--surface-hover);
+    border-color: var(--accent);
 }
 
 .principles h3 {
-    margin-bottom: 8px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
 }
 
 .principles p {
     max-width: 68ch;
     color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.7;
+    font-size: 0.94rem;
+    line-height: 1.75;
+}
+
+.principles > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.principles > li > a::after {
+    content: "→";
+    transition: transform 0.2s ease;
+}
+
+.principles > li > a:hover,
+.principles > li > a:focus-visible {
+    background: transparent;
+    border: 0;
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.principles > li > a:hover::after,
+.principles > li > a:focus-visible::after {
+    transform: translateX(3px);
+}
+
+.domain-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.domain-cards > li {
+    aspect-ratio: 3 / 4;
+    min-height: 200px;
+    justify-content: space-between;
+    padding: 22px;
+    border-radius: 4px;
+}
+
+.domain-cards h3 {
+    margin-bottom: 4px;
+}
+
+.domain-cards p {
+    line-height: 1.45;
+}
+
+.domain-cards > li > a {
+    display: inline-grid;
+    place-items: center;
+    align-self: flex-end;
+    width: 44px;
+    height: 44px;
+    margin-top: auto;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    font-size: 1.25rem;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.domain-cards > li > a::after {
+    content: none;
+}
+
+.domain-cards > li > a:hover,
+.domain-cards > li > a:focus-visible {
+    transform: translateX(2px);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--background);
 }
 
 /* =========================
@@ -348,7 +450,7 @@ footer {
     }
 
     .principles li {
-        padding: 18px 20px;
+        padding: 20px;
     }
 
     footer {
@@ -361,6 +463,10 @@ footer {
     main.page-layout {
         grid-template-columns: 1fr;
         gap: 32px;
+    }
+
+    .domain-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .infobox {
