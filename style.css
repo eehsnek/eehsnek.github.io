@@ -192,6 +192,63 @@ main .content > h2 {
     margin-bottom: 24px;
 }
 
+#featured-work .featured-card {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 30px;
+    min-height: 340px;
+    padding: 20px;
+    background: var(--surface);
+    border-radius: 28px;
+}
+
+.featured-card > img {
+    display: block;
+    width: 196px;
+    height: 300px;
+    object-fit: cover;
+    object-position: left center;
+    border-radius: 26px;
+}
+
+.featured-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 56px 10px 0 0;
+}
+
+.featured-card-content p {
+    font-size: 1.15rem;
+    line-height: 1.4;
+}
+
+.featured-card-content h3 {
+    font-size: 1.9rem;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+.featured-card-content > a {
+    align-self: flex-end;
+    padding: 7px 16px;
+    background: #747bc5;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.featured-card-content > a:hover,
+.featured-card-content > a:focus-visible {
+    background: var(--accent-hover);
+}
+
 .back-navigation {
     margin-top: 36px;
 }
@@ -443,6 +500,18 @@ footer {
 
     .principles {
         grid-template-columns: 1fr;
+    }
+
+    #featured-work .featured-card {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 20px;
+    }
+
+    .featured-card-content {
+        width: 100%;
+        min-height: 190px;
+        padding: 0;
     }
 
     li a {
