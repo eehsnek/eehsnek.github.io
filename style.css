@@ -89,7 +89,7 @@ header p {
    ========================= */
 
 #theme-toggle {
-    margin-top: 24px;
+    margin-top: 0;
 
     padding: 10px 16px;
 
@@ -200,6 +200,10 @@ main .content > h2 {
     padding: 20px;
     background: var(--surface);
     border-radius: 28px;
+}
+
+#featured-work {
+    margin-bottom: 64px;
 }
 
 .featured-card > img {
@@ -465,6 +469,9 @@ li a:hover {
    ========================= */
 
 footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
     max-width: 900px;
     width: 100%;
     margin: 0 auto;
@@ -474,6 +481,10 @@ footer {
 
     color: var(--muted);
     font-size: 0.9rem;
+}
+
+.footer-right {
+    text-align: right;
 }
 
 /* =========================
@@ -525,6 +536,10 @@ footer {
     footer {
         padding-left: 20px;
         padding-right: 20px;
+    }
+
+    .footer-right {
+        text-align: left;
     }
 }
 
@@ -629,6 +644,7 @@ footer {
 
 .site-nav-links {
     display: flex;
+    align-items: center;
     gap: 24px;
 }
 
@@ -649,7 +665,12 @@ footer {
     }
 
     .site-nav-links {
+        flex-wrap: wrap;
         gap: 18px;
+    }
+
+    footer {
+        flex-direction: column;
     }
 }
 
